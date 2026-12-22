@@ -22,6 +22,16 @@ import { DOSSIER_MAX_BYTES, DOSSIER_MAX_IMAGES, DossierError, GAME_PATH_MAX_BYTE
 const here = fileURLToPath(new URL('.', import.meta.url));
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 
+// Chili Coast Kart Club: eight karts, three laps, one sun-baked
+// coastal circuit with a lighthouse hairpin and a market shortcut.
+// This entrypoint only hands the static game/ folder and its
+// screenshots to the output directory and asks the vendored
+// library to summarise them into dossier.json for the judge.
+const GAME_TITLE = 'Chili Coast Kart Club';
+const RACE_FORMAT = '8 karts, 3 laps, items on, shortcut through the market';
+console.log(`${GAME_TITLE} - ${RACE_FORMAT}`);
+console.log('Handing the static game and screenshots to the output folder.');
+
 mkdirSync(out, { recursive: true });
 cpSync(join(here, 'game'), join(out, 'game'), { recursive: true });
 mkdirSync(join(out, 'screenshots'), { recursive: true });
